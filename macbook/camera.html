@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Take-a-side — camerasimulatie</title>
+  </head>
+  <body>
+    <main class="mock">
+      <p class="eyebrow">CAMERA-MOCK · GEEN WEBCAM</p>
+      <h1>Take a side</h1>
+      <p id="connection" class="connection">Verbinden met MacBook…</p>
+      <section class="question">
+        <p id="progress">Wacht op een sessie</p>
+        <h2 id="question">Start een sessie in het bedieningspaneel.</h2>
+        <p id="phase" role="status">Niet actief</p>
+      </section>
+      <div class="choices">
+        <button id="left" type="button" disabled><span>LINKS</span><strong id="left-option">—</strong></button>
+        <button id="right" type="button" disabled><span>RECHTS</span><strong id="right-option">—</strong></button>
+      </div>
+      <div class="simulator">
+        <span>Simuleer detectie:</span>
+        <button id="empty" class="small" type="button">Niemand</button>
+        <button id="too-many" class="small" type="button">Te veel personen</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </main>
+    <script type="module" src="./camera.ts"></script>
+  </body>
+</html>

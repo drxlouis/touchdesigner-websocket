@@ -1,0 +1,9 @@
+{
+  "name": "scherven-pi-display",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "NODE_ENV=production bun server.ts"
+  }
+}

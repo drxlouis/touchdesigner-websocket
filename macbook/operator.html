@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Scherven van Morgen — bediening</title>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <p class="eyebrow">BEDIENING</p>
+          <h1>Scherven van Morgen</h1>
+          <p>Volg de verbindingen en beheer de vragenpool en testsessie. Elke sessie krijgt 5 willekeurige vragen uit de pool.</p>
+        </div>
+        <a href="/mock/camera" target="_blank" rel="noreferrer">Open camera-simulatie ↗</a>
+        <a href="/mock/display" target="_blank" rel="noreferrer">Open vragendisplay ↗</a>
+      </header>
+
+      <section class="panel status-panel" aria-live="polite">
+        <div>
+          <p class="eyebrow">SESSIESTATUS</p>
+          <h2 id="session-phase">Verbinden…</h2>
+          <p id="session-detail">Status laden…</p>
+        </div>
+        <div class="status-numbers">
+          <span><strong id="answer-count">0/5</strong> antwoorden</span>
+          <span><strong id="archive-count">0</strong> woorden in archief</span>
+        </div>
+        <div class="camera-monitor">
+          <p class="eyebrow">CAMERASTATUS</p>
+          <p id="camera-state">Camera nog niet verbonden.</p>
+          <div id="camera-progress" role="progressbar" aria-label="Stilstandsvoortgang"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="camera-progress-fill"></div>
+          </div>
+          <p id="camera-progress-label">Stilstand: 0%</p>
+        </div>
+        <div class="actions">
+          <button id="start-session" type="button">Start nieuwe sessie</button>
+          <button id="retry-session" class="secondary" type="button" hidden>Verwerking opnieuw proberen</button>
+          <button id="abort-session" class="secondary" type="button" hidden>Sessie stoppen</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VRAGENDISPLAY</p>
+            <h2>Vragenpool</h2>
+          </div>
+          <span class="hint">Per optie één waardewoord: dat helpt de AI (en de offline reserve) de kernwaarde te bepalen.</span>
+        </div>
+        <form id="questions-form">
+          <div id="questions"></div>
+          <div class="actions">
+            <button type="submit">Vragen opslaan</button>
+            <p id="questions-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <p class="privacy-note">
+        Camerabeelden en posegegevens blijven op de Pi. De MacBook ontvangt alleen camera-status;
+        gevalideerde woorden worden in SQLite bewaard.
+      </p>
+    </main>
+    <script type="module" src="./operator.ts"></script>
+  </body>
+</html>

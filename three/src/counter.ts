@@ -1,6 +1,7 @@
 import "./style.css";
 import {
-  MAX_WORDS,
+  MAX_WORD_LENGTH,
+  addWord,
   publishWindowWords,
   readWindowWords,
 } from "./word-state";
@@ -15,9 +16,9 @@ function getElement<T extends Element>(selector: string) {
 
 const form = getElement<HTMLFormElement>("#word-form");
 const input = getElement<HTMLInputElement>("#word-input");
+input.maxLength = MAX_WORD_LENGTH;
 const list = getElement<HTMLUListElement>("#word-list");
 const status = getElement<HTMLParagraphElement>("#word-status");
-const submitButton = getElement<HTMLButtonElement>('#word-form button[type="submit"]');
 
 let words = readWindowWords();
 
@@ -35,11 +36,6 @@ function renderWordList() {
     removeButton.textContent = "×";
     removeButton.setAttribute("aria-label", `Verwijder ${word}`);
     removeButton.addEventListener("click", () => {
-      if (words.length === 1) {
-        status.textContent = "Er moet minstens één woord in het raam staan.";
-        return;
-      }
-
       words = publishWindowWords(words.filter((_, wordIndex) => wordIndex !== index));
       renderWordList();
       status.textContent = `${word} is uit het raam verwijderd.`;
@@ -49,10 +45,6 @@ function renderWordList() {
     list.append(item);
   });
 
-  const isFull = words.length >= MAX_WORDS;
-  input.disabled = isFull;
-  input.placeholder = isFull ? "Het raam is vol" : "Typ een woord...";
-  submitButton.disabled = isFull;
 }
 
 form.addEventListener("submit", (event) => {
@@ -65,12 +57,18 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  if (words.length >= MAX_WORDS) {
-    status.textContent = `Er passen maximaal ${MAX_WORDS} woorden in het raam.`;
+  try {
+    words = addWord(word);
+  } catch (error) {
+    if (!(error instanceof RangeError)) {
+      throw error;
+    }
+
+    status.textContent = error.message;
+    input.focus();
     return;
   }
 
-  words = publishWindowWords([...words, word]);
   renderWordList();
   status.textContent = `${word} is aan het raam toegevoegd.`;
   input.value = "";

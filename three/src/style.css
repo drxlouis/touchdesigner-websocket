@@ -293,3 +293,33 @@ canvas {
     max-height: 60px;
   }
 }
+
+.glass-gui {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 300px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.sound-toggle {
+  position: fixed;
+  z-index: 2;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 10px 16px;
+  border: 1px solid rgb(222 190 135 / 35%);
+  border-radius: 999px;
+  background: rgb(14 13 12 / 85%);
+  color: #f0dfc0;
+  font: 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+
+.sound-toggle[hidden] {
+  display: none;
+}

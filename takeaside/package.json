@@ -1,0 +1,14 @@
+{
+  "name": "takeaside",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot ./server.ts",
+    "test": "bun test",
+    "start": "NODE_ENV=production bun ./server.ts"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3"
+  }
+}
